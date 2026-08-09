@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#d7ff4b">
+  <title>人生数值测试第6题</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; min-height: 100%; margin: 0; background: #1f1f1f; }
+    body { display: grid; place-items: start center; overflow-x: hidden; }
+    .screen {
+      position: relative;
+      width: 375px;
+      height: 812px;
+      overflow: hidden;
+      background: #d7ff4b;
+      transform-origin: top center;
+    }
+    .screen img {
+      display: block;
+      width: 375px;
+      height: 812px;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .previous-question {
+      position: absolute;
+      z-index: 3;
+      left: 32px;
+      top: 752px;
+      width: 104px;
+      height: 40px;
+      display: block;
+      border-radius: 22px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .complete-test {
+      position: absolute;
+      z-index: 5;
+      left: 241px;
+      top: 752px;
+      width: 102px;
+      height: 40px;
+      display: block;
+      border-radius: 22px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .home-back {
+      position: absolute;
+      z-index: 3;
+      left: 20px;
+      top: 49px;
+      width: 36px;
+      height: 36px;
+      display: block;
+      border-radius: 50%;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .previous-question:focus-visible,
+    .complete-test:focus-visible,
+    .home-back:focus-visible { outline: 3px solid #111; outline-offset: 2px; }
+    .choice {
+      position: absolute;
+      z-index: 4;
+      display: block;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 11px;
+      background: transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .choice-a { left: 25px; top: 357px; width: 164px; height: 53px; }
+    .choice-b { left: 145px; top: 426px; width: 163px; height: 54px; }
+    .choice-c { left: 145px; top: 498px; width: 206px; height: 54px; }
+    .choice-d { left: 25px; top: 570px; width: 246px; height: 54px; }
+    .choice:focus-visible { outline: 3px solid #111; outline-offset: 2px; }
+    @media (max-width: 374px), (max-height: 811px) {
+      .screen { transform: scale(min(calc(100vw / 375), calc(100vh / 812))); }
+    }
+  </style>
+</head>
+<body>
+  <main class="screen" aria-label="人生数值测试第6题">
+    <img id="stateImage" src="download7.svg" width="375" height="812" alt="人生数值测试第6题">
+    <button class="choice choice-a" type="button" data-choice="A" aria-label="A 陪他出去放松" aria-pressed="false"></button>
+    <button class="choice choice-b" type="button" data-choice="B" aria-label="B 帮他清理问题" aria-pressed="false"></button>
+    <button class="choice choice-c" type="button" data-choice="C" aria-label="C 陪着他，不用多说" aria-pressed="false"></button>
+    <button class="choice choice-d" type="button" data-choice="D" aria-label="D 分享新鲜事，转移心情" aria-pressed="false"></button>
+    <a class="previous-question" href="download6.html" aria-label="上一题"></a>
+    <a class="home-back" href="index.html" aria-label="返回首页"></a>
+    <a class="complete-test" href="result.html" aria-label="完成测试，查看结果"></a>
+  </main>
+  <script src="scoring.js"></script>
+  <script>
+    const stateImage = document.querySelector('#stateImage');
+    const choices = [...document.querySelectorAll('.choice')];
+    const images = {
+      A: 'question6-selected-a.svg',
+      B: 'question6-selected-b.svg',
+      C: 'question6-selected-c.svg',
+      D: 'question6-selected-d.svg'
+    };
+
+    function selectChoice(value, updateUrl = true) {
+      TestScore.setAnswer(6, value);
+      stateImage.src = images[value];
+      choices.forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.choice === value));
+      });
+      if (updateUrl) history.replaceState(null, '', `?choice=${value}`);
+    }
+
+    choices.forEach((button) => {
+      button.addEventListener('click', () => selectChoice(button.dataset.choice));
+    });
+
+    const initialChoice = new URLSearchParams(location.search).get('choice') || TestScore.getAnswer(6);
+    if (/^[A-D]$/.test(initialChoice || '')) selectChoice(initialChoice, false);
+  </script>
+</body>
+</html>

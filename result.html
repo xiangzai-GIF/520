@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#ffed43">
+  <title>人生数值测试结果</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; min-height: 100%; margin: 0; background: #1f1f1f; }
+    html { overflow-x: hidden; }
+    body { display: flex; justify-content: center; align-items: flex-start; overflow-x: hidden; }
+    .result-page { position: relative; width: 375px; min-width: 375px; background: #ffed43; }
+    .result-page img {
+      display: block;
+      width: 375px;
+      height: auto;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .retry-test {
+      position: absolute;
+      z-index: 2;
+      left: 14px;
+      width: 347px;
+      height: 84px;
+      display: block;
+      border-radius: 32px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .retry-test:focus-visible { outline: 3px solid #111; outline-offset: 2px; }
+    @media (max-width: 374px) {
+      .result-page { min-width: 0; width: 100vw; }
+      .result-page img { width: 100vw; height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="result-page" aria-label="人生数值测试结果，可上下滑动查看">
+    <img id="resultImage" src="result-c.svg" width="375" alt="人生数值测试结果长图">
+    <a id="retryTest" class="retry-test" href="index.html" aria-label="再测一次，返回首页"></a>
+  </main>
+  <script src="scoring.js"></script>
+  <script>
+    const results = {
+      A:  { src: 'result-a.svg',  height: 3325 },
+      B:  { src: 'result-b.svg',  height: 3325 },
+      C:  { src: 'result-c.svg',  height: 3331 },
+      D:  { src: 'result-d.svg',  height: 3325 },
+      AB: { src: 'result-ab.svg', height: 3325 },
+      CD: { src: 'result-cd.svg', height: 3335 }
+    };
+    const result = TestScore.resolveResult();
+    const image = document.querySelector('#resultImage');
+    const retry = document.querySelector('#retryTest');
+    const asset = results[result.code] || results.C;
+    image.src = asset.src;
+    image.height = asset.height;
+    retry.style.top = `${asset.height - 136}px`;
+    image.alt = `${result.name}测试结果长图`;
+    document.title = `${result.name}｜人生数值测试结果`;
+    document.querySelector('.result-page').setAttribute('aria-label', `${result.name}测试结果，可上下滑动查看`);
+    retry.addEventListener('click', () => TestScore.reset());
+  </script>
+</body>
+</html>

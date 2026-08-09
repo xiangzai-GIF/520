@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#fff462">
+  <title>人生数值测试第2题</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; min-height: 100%; margin: 0; background: #1f1f1f; }
+    body { display: grid; place-items: start center; overflow-x: hidden; }
+    .screen {
+      position: relative;
+      width: 375px;
+      height: 812px;
+      overflow: hidden;
+      background: #fff462;
+      transform-origin: top center;
+    }
+    .screen img {
+      display: block;
+      width: 375px;
+      height: 812px;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .previous-question {
+      position: absolute;
+      z-index: 3;
+      left: 32px;
+      top: 752px;
+      width: 104px;
+      height: 40px;
+      display: block;
+      border-radius: 22px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .previous-question:focus-visible { outline: 3px solid #111; outline-offset: 2px; }
+    .home-back {
+      position: absolute;
+      z-index: 3;
+      left: 20px;
+      top: 49px;
+      width: 36px;
+      height: 36px;
+      display: block;
+      border-radius: 50%;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .home-back:focus-visible { outline: 3px solid #111; outline-offset: 2px; }
+    .choice {
+      position: absolute;
+      z-index: 4;
+      display: block;
+      border-radius: 11px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .choice-a { left: 51px; top: 465px; width: 303px; height: 46px; }
+    .choice-b { left: 27px; top: 530px; width: 306px; height: 44px; }
+    .choice-c { left: 27px; top: 593px; width: 323px; height: 45px; }
+    .choice-d { left: 27px; top: 657px; width: 249px; height: 45px; }
+    .choice:focus-visible { outline: 3px solid #111; outline-offset: 2px; }
+    @media (max-width: 374px), (max-height: 811px) {
+      .screen { transform: scale(min(calc(100vw / 375), calc(100vh / 812))); }
+    }
+  </style>
+</head>
+<body>
+  <main class="screen" aria-label="人生数值测试第2题">
+    <img src="download3.svg" width="375" height="812" alt="人生数值测试第2题">
+    <a class="choice choice-a" href="download4.html?choice=A" aria-label="A 先迈出去试试，开始了再调整"></a>
+    <a class="choice choice-b" href="download4.html?choice=B" aria-label="B 分析一下，看看哪里需要准备"></a>
+    <a class="choice choice-c" href="download4.html?choice=C" aria-label="C 不急，你什么时候准备好都可以"></a>
+    <a class="choice choice-d" href="download4.html?choice=D" aria-label="D 大胆尝试，发掘新可能"></a>
+    <a class="previous-question" href="download2.html" aria-label="上一题"></a>
+    <a class="home-back" href="index.html" aria-label="返回首页"></a>
+  </main>
+</body>
+</html>

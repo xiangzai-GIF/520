@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#d7ff4b">
+  <title>人生数值测试第1题已选择</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; min-height: 100%; margin: 0; background: #1f1f1f; }
+    body { display: grid; place-items: start center; overflow-x: hidden; }
+    .screen {
+      position: relative;
+      width: 375px;
+      height: 812px;
+      overflow: hidden;
+      background: #d7ff4b;
+      transform-origin: top center;
+    }
+    .screen img {
+      display: block;
+      width: 375px;
+      height: 812px;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .choice {
+      position: absolute;
+      z-index: 3;
+      display: block;
+      border-radius: 11px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .choice-a { left: 25px; top: 430px; width: 243px; height: 52px; }
+    .choice-b { left: 106px; top: 502px; width: 245px; height: 54px; }
+    .choice-c { left: 25px; top: 574px; width: 226px; height: 48px; }
+    .choice-d { left: 103px; top: 638px; width: 248px; height: 48px; }
+    .choice:focus-visible { outline: 3px solid #111; outline-offset: 2px; }
+    .back {
+      position: absolute;
+      z-index: 4;
+      left: 20px;
+      top: 49px;
+      width: 36px;
+      height: 36px;
+      display: block;
+      border-radius: 50%;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .back:focus-visible { outline: 3px solid #111; outline-offset: 2px; }
+    .next-question {
+      position: absolute;
+      z-index: 4;
+      left: 240px;
+      top: 752px;
+      width: 103px;
+      height: 40px;
+      display: block;
+      border-radius: 22px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .next-question:focus-visible { outline: 3px solid #111; outline-offset: 2px; }
+    @media (max-width: 374px), (max-height: 811px) {
+      .screen { transform: scale(min(calc(100vw / 375), calc(100vh / 812))); }
+    }
+  </style>
+</head>
+<body>
+  <main class="screen" aria-label="人生数值测试第1题已选择">
+    <img id="stateImage" src="download2.svg" width="375" height="812" alt="人生数值测试第1题已选择">
+    <a class="choice choice-a" href="download2.html?choice=A" aria-label="A 换一个方案，继续行动"></a>
+    <a class="choice choice-b" href="download2.html?choice=B" aria-label="B 重排顺序，找到最优解"></a>
+    <a class="choice choice-c" href="download2.html?choice=C" aria-label="C 调整状态，再慢慢来"></a>
+    <a class="choice choice-d" href="download2.html?choice=D" aria-label="D 接受意外，探索新安排"></a>
+    <a class="next-question" href="download3.html" aria-label="下一题"></a>
+    <a class="back" href="download1.html" aria-label="返回未选择状态"></a>
+  </main>
+  <script src="scoring.js"></script>
+  <script>
+    const choice = new URLSearchParams(location.search).get('choice');
+    if (/^[A-D]$/.test(choice || '')) TestScore.setAnswer(1, choice);
+    const images = {
+      A: 'download2.svg',
+      B: 'download2-b.svg',
+      C: 'download2-c.svg',
+      D: 'download2-d.svg'
+    };
+    document.querySelector('#stateImage').src = images[choice] || images.A;
+  </script>
+</body>
+</html>

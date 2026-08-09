@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#ffea3d">
+  <title>人生数值测试</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      background: #1f1f1f;
+    }
+
+    body {
+      display: grid;
+      place-items: start center;
+      overflow-x: hidden;
+    }
+
+    .screen {
+      position: relative;
+      width: 375px;
+      height: 812px;
+      overflow: hidden;
+      background: #ffea3d;
+      transform-origin: top center;
+    }
+
+    .screen img {
+      display: block;
+      width: 375px;
+      height: 812px;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .start {
+      position: absolute;
+      z-index: 2;
+      left: 53px;
+      top: 614px;
+      width: 274px;
+      height: 66px;
+      display: block;
+      border-radius: 14px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .start:focus-visible {
+      outline: 3px solid #111;
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 374px), (max-height: 811px) {
+      .screen {
+        transform: scale(min(calc(100vw / 375), calc(100vh / 812)));
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="screen" aria-label="人生数值测试页面">
+    <img src="download.svg" width="375" height="812" alt="人生数值测试页面">
+    <a class="start" href="download1.html" aria-label="点击开始我的测试"></a>
+  </main>
+  <script src="scoring.js"></script>
+  <script>
+    document.querySelector('.start').addEventListener('click', () => TestScore.reset());
+  </script>
+</body>
+</html>
